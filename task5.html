@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrightLine Digital — Enhanced Demo (Tasks 1–5)</title>
+
+  <meta name="theme-color" content="#0B7A72" />
+  <style>
+    /* ---------- Variables & Base ---------- */
+    :root{
+      --bg-start:#E9F6F4; --bg-end:#F4FBF9; --card:#fff;
+      --accent:#0B7A72; --accent-2:#0F5960; --muted:#556076;
+      --danger:#d75b5b; --radius:12px; --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;
+      background:linear-gradient(180deg,var(--bg-start) 0%,var(--bg-end) 60%);
+      color:#07121a;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--max-width);margin:20px auto;padding:18px;display:flex;flex-direction:column;gap:16px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#10b981,#0891b2);display:grid;place-items:center;color:#fff;font-weight:700}
+    nav ul{display:flex;gap:12px;list-style:none;padding:0;margin:0}
+    nav a{color:var(--accent-2);text-decoration:none;font-weight:600;cursor:pointer}
+    .cta{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+
+    /* Hero & sections */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start}
+    .hero-left h1{margin:0;font-size:2rem;color:var(--accent)}
+    .lead{color:var(--muted);margin-top:8px}
+    .hero-card{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:0 10px 26px rgba(9,24,30,0.06)}
+
+    /* Grid utilities */
+    .section{margin:18px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .service{background:linear-gradient(180deg,#fff,#fbfeff);padding:12px;border-radius:10px;border:1px solid rgba(11,122,114,.06)}
+    .small{font-size:0.9rem;color:var(--muted)}
+
+    /* Forms */
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(11,122,114,.12);font-size:14px}
+    textarea{min-height:100px;resize:vertical}
+    .form-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+    .inline-message{display:none;margin-top:12px;padding:12px;background:#DFF7F2;border-left:4px solid var(--accent-2);border-radius:8px;color:#0b544f}
+    .inline-error{display:none;margin-top:12px;padding:12px;background:#FFEFEF;border-left:4px solid var(--danger);border-radius:8px;color:#7a2b2b}
+
+    /* Planner / notes */
+    .planner{background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(11,122,114,.06)}
+    .todo-input{display:flex;gap:8px}
+    .todo-list{margin-top:12px;list-style:none;padding:0}
+    .todo-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;border:1px solid rgba(11,122,114,.04);margin-bottom:8px;background:#fbfffe}
+    .todo-item.done{opacity:0.6;text-decoration:line-through}
+
+    /* Quiz */
+    .quiz{background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(11,122,114,.06)}
+    .choices{list-style:none;padding:0;margin:10px 0}
+
+    /* Carousel */
+    .carousel{background:var(--card);padding:12px;border-radius:10px;border:1px solid rgba(11,122,114,.06);display:flex;flex-direction:column;gap:12px}
+    .slides{position:relative;overflow:hidden;border-radius:8px;height:180px}
+    .slide{position:absolute;inset:0;display:grid;place-items:center;font-size:1.2rem;color:white;font-weight:700;transition:transform .4s ease,opacity .4s ease;opacity:0;transform:translateX(20px)}
+    .slide.active{opacity:1;transform:translateX(0)}
+
+    /* Portfolio / Projects */
+    .portfolio{display:flex;gap:18px;flex-wrap:wrap}
+    .about-box,.projects-box,.product-filters,.products{background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(11,122,114,.06)}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+    /* Products */
+    .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .product{padding:10px;border-radius:8px;border:1px solid rgba(11,122,114,.06);background:#fff}
+    .prod-meta{font-size:0.9rem;color:var(--muted)}
+
+    /* Performance panel */
+    .perf-panel{position:fixed;right:14px;bottom:14px;background:rgba(255,255,255,0.95);border-radius:8px;padding:10px;border:1px solid rgba(0,0,0,0.06);font-size:12px;z-index:9999;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+    .perf-panel h4{margin:0 0 6px 0;font-size:13px;color:var(--accent-2)}
+
+    /* Utilities */
+    .btn{display:inline-block;background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.ghost{background:#fff;color:var(--accent);border:1px solid rgba(11,122,114,.12)}
+    .btn.warn{background:#fff;border:1px solid rgba(215,91,91,.12);color:var(--danger)}
+    footer{text-align:center;color:var(--muted);margin-top:16px}
+
+    /* Responsive */
+    @media (max-width:1100px){ .hero{grid-template-columns:1fr} .slides{height:160px} }
+    @media (max-width:760px){
+      nav ul{display:none}
+      .projects-grid{grid-template-columns:1fr}
+      .products-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-left h1{font-size:1.4rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="pageRoot">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">BL</div>
+        <div>
+          <div style="font-weight:700;color:#053f3b">BrightLine Digital</div>
+          <div class="small">Demo — Tasks 1→5 integrated</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main">
+        <ul>
+          <li><a data-scroll="services">Services</a></li>
+          <li><a data-scroll="portfolio">Portfolio</a></li>
+          <li><a data-scroll="products">Products</a></li>
+          <li><a data-scroll="apps">Apps</a></li>
+          <li><a data-scroll="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="cta" id="getQuoteBtn">Get a Quote</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-left">
+        <h1>Final Project & Optimization — BrightLine Demo</h1>
+        <p class="lead">Capstone-ready demo combining responsive UI, DOM interactivity, localStorage apps, product listing, lazy loading, service-worker caching and basic performance metrics.</p>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn" id="startProjectBtn">Open Capstone</button>
+          <button class="btn ghost" id="learnMore">Learn More</button>
+        </div>
+        <div style="margin-top:12px" class="hero-card">
+          <strong>Performance & Compatibility</strong>
+          <p class="small" style="margin-top:8px;color:var(--muted)">Lazy loading, caching, fallbacks for older browsers, and a small performance panel are included below.</p>
+        </div>
+      </div>
+
+      <aside class="hero-right hero-card">
+        <strong>Quick Contact</strong>
+        <p class="small" style="margin-top:6px;color:var(--muted)">Enter name & email. Validation will run before saving (local).</p>
+
+        <form id="quickForm" autocomplete="off">
+          <label for="qname">Name</label>
+          <input id="qname" name="qname" type="text" placeholder="Your name">
+          <label for="qemail" style="margin-top:8px">Email</label>
+          <input id="qemail" name="qemail" type="email" placeholder="you@example.com">
+          <div class="form-actions">
+            <button class="btn" type="submit">Send</button>
+            <button type="button" class="btn ghost" id="clearQuick">Clear</button>
+          </div>
+          <div id="quickMsg" class="inline-message" role="status" aria-live="polite"></div>
+        </form>
+      </aside>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <h2 style="margin:0 0 12px 0;color:var(--accent-2)">Our Services</h2>
+      <div class="grid-3">
+        <div class="service"><h3>Website Design</h3><p class="small">Fast, responsive, accessible design.</p></div>
+        <div class="service"><h3>eCommerce Stores</h3><p class="small">Shop setup, payments, product pages.</p></div>
+        <div class="service"><h3>Optimization</h3><p class="small">Performance tuning, caching, cross-browser checks.</p></div>
+      </div>
+    </section>
+
+    <!-- APPS row: quiz + carousel -->
+    <section class="section" style="display:grid;grid-template-columns:1fr 420px;gap:18px">
+      <div id="apps" class="quiz">
+        <h3 style="margin-top:0">Interactive Quiz — Web Basics</h3>
+        <div id="quizArea"></div>
+        <div style="margin-top:8px">
+          <button id="submitQuiz" class="btn">Submit Quiz</button>
+          <button id="resetQuiz" class="btn ghost">Reset</button>
+        </div>
+        <div id="quizResult" class="inline-message" style="display:none"></div>
+      </div>
+
+      <div class="carousel">
+        <h3 style="margin:0">Carousel (lazy slide content)</h3>
+        <div class="slides" id="slides" tabindex="0" aria-live="polite" aria-roledescription="carousel">
+          <!-- slides contain image placeholders (lazy) -->
+          <div class="slide s1 active" data-index="0" role="group" aria-roledescription="slide" aria-label="Slide 1">
+            <img data-src="" alt="Strategy" style="width:100%;height:100%;object-fit:cover;border-radius:8px" />
+            <div style="position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,0.35);color:white;padding:6px 10px;border-radius:6px">Website Strategy</div>
+          </div>
+          <div class="slide s2" data-index="1" role="group" aria-roledescription="slide" aria-label="Slide 2">
+            <img data-src="" alt="Design" style="width:100%;height:100%;object-fit:cover;border-radius:8px" />
+            <div style="position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,0.35);color:white;padding:6px 10px;border-radius:6px">Design & UI</div>
+          </div>
+          <div class="slide s3" data-index="2" role="group" aria-roledescription="slide" aria-label="Slide 3">
+            <img data-src="" alt="Growth" style="width:100%;height:100%;object-fit:cover;border-radius:8px" />
+            <div style="position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,0.35);color:white;padding:6px 10px;border-radius:6px">Marketing Growth</div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <div><button id="prevSlide" class="btn ghost" aria-label="Previous">&larr; Prev</button> <button id="nextSlide" class="btn ghost" aria-label="Next">Next &rarr;</button></div>
+          <div><span class="small">Auto-rotate</span> <button id="toggleAuto" class="btn ghost" aria-pressed="false">Start</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio & Capstone -->
+    <section id="portfolio" class="section">
+      <h2 style="margin:0 0 12px 0;color:var(--accent-2)">Portfolio / Capstone Project</h2>
+      <div class="portfolio">
+        <div class="about-box" style="flex:1;min-width:260px">
+          <h3>About</h3>
+          <p class="small">This demo acts as a capstone combining portfolio, interactive apps, product listing, and performance optimizations (lazy loading, caching).</p>
+          <p class="small"><strong>Capstone goal:</strong> Build a small product listing + project detail with local persistence & caching.</p>
+        </div>
+
+        <div class="projects-box" style="flex:2;min-width:320px">
+          <h3>Capstone: Product Showcase</h3>
+          <div id="capstoneArea" style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button id="openShop" class="btn">Open demo shop</button>
+              <button id="simulateOptimize" class="btn ghost">Run quick optimize</button>
+              <button id="clearCacheBtn" class="btn ghost">Clear SW Cache</button>
+            </div>
+            <div id="capstoneMsg" class="small" style="color:var(--muted)">Shop demo uses local product data + caching.</div>
+            <div id="shopContainer" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products (filter & sort) -->
+    <section id="products" class="section">
+      <h2 style="margin:0 0 12px 0;color:var(--accent-2)">Product Listing (Filtering & Sorting)</h2>
+      <div style="display:grid;grid-template-columns:260px 1fr;gap:12px">
+        <aside class="product-filters">
+          <h3 style="margin-top:0">Filters & Sort</h3>
+          <label>Category</label>
+          <select id="filterCategory"><option value="">All</option></select>
+          <label style="margin-top:8px">Max price (₹)</label>
+          <input id="filterPrice" type="number" placeholder="e.g., 1000" min="0">
+          <label style="margin-top:8px">Sort by</label>
+          <select id="sortBy">
+            <option value="none">None</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="rating-desc">Rating: High → Low</option>
+          </select>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="btn" id="applyFilters">Apply</button>
+            <button class="btn ghost" id="clearFilters">Clear</button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="products" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:0">Products</h3>
+            <div class="small" id="productsCount">0 items</div>
+          </div>
+
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API + Contact + Planner -->
+    <section id="contact" class="section">
+      <h2 style="margin:0 0 12px 0;color:var(--accent-2)">Contact & Planner</h2>
+      <div class="contact-grid">
+        <div class="hero-card">
+          <h3 style="margin-top:0">Submit a Project Request</h3>
+          <form id="contactForm" autocomplete="off" novalidate>
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required>
+            <label for="email" style="margin-top:8px">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            <label for="project" style="margin-top:8px">Project brief</label>
+            <textarea id="project" name="project" placeholder="Describe your project"></textarea>
+            <label style="margin-top:8px">Estimated budget</label>
+            <select id="budget" name="budget"><option value="">Select</option><option>Under ₹20,000</option><option>₹20,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>₹1,00,000+</option></select>
+            <div class="form-actions">
+              <button type="submit" class="btn">Submit Request</button>
+              <button type="button" id="resetContact" class="btn ghost">Reset</button>
+            </div>
+            <div id="contactSuccess" class="inline-message"></div>
+            <div id="contactError" class="inline-error"></div>
+          </form>
+          <div class="submissions" id="submissionsList" style="margin-top:12px"></div>
+        </div>
+
+        <aside style="width:380px">
+          <div class="planner">
+            <h3 style="margin-top:0">To-Do List (persisted)</h3>
+            <div class="todo-input">
+              <input id="taskInput" placeholder="New task (e.g., wireframe)" aria-label="New task">
+              <button id="addTaskBtn" class="btn">Add</button>
+            </div>
+            <ul id="todoList" class="todo-list"></ul>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button id="clearCompleted" class="btn ghost">Clear completed</button>
+              <button id="clearAll" class="btn warn">Clear all</button>
+            </div>
+            <div id="plannerMsg" class="inline-message" style="display:none;margin-top:8px"></div>
+          </div>
+
+          <div class="planner" style="margin-top:12px">
+            <h3 style="margin-top:0">Notes (persisted)</h3>
+            <label class="small">Title</label>
+            <input id="noteTitle" placeholder="Title">
+            <label class="small" style="margin-top:8px">Note</label>
+            <textarea id="noteBody" rows="4" placeholder="Write your note..."></textarea>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button id="saveNote" class="btn">Save Note</button>
+              <button id="clearNote" class="btn ghost">Clear</button>
+            </div>
+            <ul id="notesList" class="note-list" style="margin-top:8px"></ul>
+            <div id="noteMsg" class="inline-message" style="display:none;margin-top:8px"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>© BrightLine Digital — Demo (Tasks 1–5). All storage is local; caching provided by a runtime service worker.</footer>
+  </div>
+
+  <!-- Performance panel -->
+  <div class="perf-panel" id="perfPanel" title="Performance metrics">
+    <h4>Performance</h4>
+    <div id="perfMetrics"><div class="small">Loading metrics...</div></div>
+    <div style="margin-top:8px">
+      <button id="runPerf" class="btn ghost" style="font-size:12px">Measure</button>
+    </div>
+  </div>
+
+  <script>
+  /* =========================
+     MAIN SCRIPT (Tasks 1-5)
+     Non-blocking initialization:
+     - use requestIdleCallback for non-critical setups
+     - DOM-ready critical code runs immediately at end
+     ========================= */
+
+  (function () {
+    'use strict';
+
+    /* ---------- Helpers ---------- */
+    const $ = (s,ctx=document)=> ctx.querySelector(s);
+    const $all = (s,ctx=document)=> Array.from((ctx||document).querySelectorAll(s));
+    const supports = {
+      localStorage: (function(){ try { return 'localStorage' in window && window.localStorage !== null; } catch(e){ return false; } })(),
+      serviceWorker: 'serviceWorker' in navigator,
+      intersectionObserver: 'IntersectionObserver' in window,
+      requestIdleCallback: 'requestIdleCallback' in window,
+      sendBeacon: 'sendBeacon' in navigator,
+      fetch: 'fetch' in window
+    };
+    function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function showInline(el, txt, ms=4000){ if(!el) return; el.style.display='block'; el.textContent=txt; if(ms) setTimeout(()=> el.style.display='none', ms); }
+    function validateEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+    /* ---------- Smooth nav ---------- */
+    document.querySelectorAll('[data-scroll]').forEach(a=>{
+      a.addEventListener('click', ()=> {
+        const id = a.getAttribute('data-scroll');
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({behavior:'smooth'});
+      });
+    });
+
+    /* ---------- Quick Contact (Task1+2) ---------- */
+    (function quickContact(){
+      const form = $('#quickForm'), msg = $('#quickMsg'), clear = $('#clearQuick');
+      if(!form) return;
+      form.addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        const name = $('#qname').value.trim(), email = $('#qemail').value.trim();
+        if(!name || !email){ showInline(msg,'Please enter name and email.'); return; }
+        if(!validateEmail(email)){ showInline(msg,'Please enter a valid email.'); return; }
+        showInline(msg, `Thanks, ${escapeHtml(name)}! Quick request noted.`, 3000);
+        // light telemetry: sendBeacon if available (no server used; this is demo only)
+        if (supports.sendBeacon) {
+          try { navigator.sendBeacon('/telemetry', JSON.stringify({event:'quick-contact',name:name.length,ts:Date.now()})); } catch(e) {/* ignore */ }
+        }
+        form.reset();
+      });
+      clear.addEventListener('click', ()=> form.reset());
+    })();
+
+    /* ---------- Contact Form (storage + validation) ---------- */
+    const CONTACT_KEY = 'brightline_contacts_v5';
+    function loadContacts(){ if(!supports.localStorage) return []; try { return JSON.parse(localStorage.getItem(CONTACT_KEY)||'[]'); } catch(e){ return []; } }
+    function saveContacts(arr){ if(!supports.localStorage) return; localStorage.setItem(CONTACT_KEY, JSON.stringify(arr)); }
+    function renderSubmissions(){
+      const list = loadContacts();
+      const container = $('#submissionsList');
+      if(!container) return;
+      if(!list.length) { container.innerHTML = '<div class="small" style="color:var(--muted)">No submissions yet.</div>'; return; }
+      container.innerHTML = '';
+      list.slice().reverse().forEach(s=>{
+        const d = document.createElement('div');
+        d.innerHTML = `<strong>${escapeHtml(s.name)}</strong> • <span class="small" style="color:var(--muted)">${escapeHtml(s.email)}</span>
+          <div style="margin-top:6px;color:var(--muted)">${escapeHtml(s.project||'')}</div>`;
+        container.appendChild(d);
+      });
+    }
+    (function contactHandler(){
+      const form = $('#contactForm'), success = $('#contactSuccess'), error = $('#contactError');
+      if(!form) return;
+      form.addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        success.style.display='none'; error.style.display='none';
+        const name = $('#name').value.trim(), email = $('#email').value.trim(), project = $('#project').value.trim(), budget = $('#budget').value;
+        if(!name || !email){ showInline(error,'Please provide your name and email.'); return; }
+        if(!validateEmail(email)){ showInline(error,'Please enter a valid email address.'); return; }
+        const arr = loadContacts(); arr.push({id:Date.now(),name,email,project,budget,createdAt:new Date().toISOString()}); saveContacts(arr);
+        renderSubmissions();
+        showInline(success, `Thanks ${escapeHtml(name)}! Your request saved locally.`, 4500);
+        form.reset();
+      });
+      $('#resetContact')?.addEventListener('click', ()=> { form.reset(); success.style.display='none'; error.style.display='none'; });
+      renderSubmissions();
+    })();
+
+    /* ---------- To-Do & Notes (Task4) with localStorage checks ---------- */
+    const TASK_KEY = 'brightline_tasks_v3', NOTE_KEY='brightline_notes_v2';
+    function safeLSGet(key, fallback=[]){ if(!supports.localStorage) return fallback; try { return JSON.parse(localStorage.getItem(key)||'[]'); } catch(e){ return fallback; } }
+    function safeLSSet(key, val){ if(!supports.localStorage) return; try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+
+    (function todoModule(){
+      const input = $('#taskInput'), addBtn = $('#addTaskBtn'), listEl = $('#todoList'), msg = $('#plannerMsg');
+      if(!input || !addBtn || !listEl) return;
+      function render(){
+        const tasks = safeLSGet(TASK_KEY, []);
+        listEl.innerHTML = '';
+        if(!tasks.length){ listEl.innerHTML = '<div class="small" style="color:var(--muted)">No tasks yet.</div>'; return; }
+        tasks.forEach((t,i)=>{
+          const li = document.createElement('li'); li.className='todo-item' + (t.done? ' done':'');
+          li.innerHTML = `<input type="checkbox" ${t.done? 'checked':''}> <div style="flex:1">${escapeHtml(t.text)}</div>
+            <div style="display:flex;gap:6px"><button class="btn ghost" data-edit="${i}">Edit</button><button class="btn warn" data-remove="${i}">Delete</button></div>`;
+          li.querySelector('input[type=checkbox]').addEventListener('change', ()=> toggle(i));
+          li.querySelector('[data-edit]').addEventListener('click', ()=> edit(i));
+          li.querySelector('[data-remove]').addEventListener('click', ()=> remove(i));
+          listEl.appendChild(li);
+        });
+      }
+      function add(text){ if(!text || !text.trim()){ showInline(msg,'Enter a task.'); return; } const arr = safeLSGet(TASK_KEY,[]); arr.push({text:text.trim(),done:false,createdAt:Date.now()}); safeLSSet(TASK_KEY,arr); render(); input.value=''; showInline(msg,'Task added.',1500); }
+      function toggle(i){ const arr = safeLSGet(TASK_KEY,[]); if(!arr[i]) return; arr[i].done = !arr[i].done; safeLSSet(TASK_KEY,arr); render(); }
+      function edit(i){ const arr = safeLSGet(TASK_KEY,[]); const val = prompt('Edit task', arr[i]?.text||''); if(val===null) return; arr[i].text = val.trim(); safeLSSet(TASK_KEY,arr); render(); showInline(msg,'Task updated.',1500); }
+      function remove(i){ const arr = safeLSGet(TASK_KEY,[]); arr.splice(i,1); safeLSSet(TASK_KEY,arr); render(); showInline(msg,'Task removed.',1400); }
+      addBtn.addEventListener('click', ()=> add(input.value)); input.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); add(input.value); }});
+      $('#clearCompleted')?.addEventListener('click', ()=> { const arr=safeLSGet(TASK_KEY,[]).filter(t=>!t.done); safeLSSet(TASK_KEY,arr); render(); showInline(msg,'Completed cleared.',1500); });
+      $('#clearAll')?.addEventListener('click', ()=> { if(confirm('Clear all tasks?')){ safeLSSet(TASK_KEY,[]); render(); showInline(msg,'All tasks cleared.',1500); }});
+      render();
+    })();
+
+    (function notesModule(){
+      const title = $('#noteTitle'), body = $('#noteBody'), saveBtn = $('#saveNote'), clearBtn = $('#clearNote'), list = $('#notesList'), noteMsg = $('#noteMsg');
+      if(!title || !body || !saveBtn || !list) return;
+      function render(){ const arr = safeLSGet(NOTE_KEY,[]); list.innerHTML = ''; if(!arr.length){ list.innerHTML = '<div class="small" style="color:var(--muted)">No notes yet.</div>'; return; } arr.forEach((n,i)=>{ const li=document.createElement('li'); li.className='note-item'; li.innerHTML = `<div><strong>${escapeHtml(n.title||'Untitled')}</strong><div class="small" style="color:var(--muted);margin-top:6px">${escapeHtml(n.body)}</div></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><button class="btn ghost" data-edit="${i}">Edit</button><button class="btn warn" data-remove="${i}">Delete</button></div>`; li.querySelector('[data-edit]').addEventListener('click', ()=> { title.value = n.title; body.value = n.body; saveBtn.dataset.edit = i; }); li.querySelector('[data-remove]').addEventListener('click', ()=> { if(confirm('Delete note?')){ const a=safeLSGet(NOTE_KEY,[]); a.splice(i,1); safeLSSet(NOTE_KEY,a); render(); showInline(noteMsg,'Note deleted.',1500); } }); list.appendChild(li); }); }
+      saveBtn.addEventListener('click', ()=> {
+        const t = title.value.trim(), b = body.value.trim();
+        if(!t && !b){ showInline(noteMsg,'Enter title or body to save.'); return; }
+        const arr = safeLSGet(NOTE_KEY,[]);
+        if(saveBtn.dataset.edit !== undefined){ const idx = parseInt(saveBtn.dataset.edit,10); if(!isNaN(idx) && arr[idx]){ arr[idx].title = t; arr[idx].body = b; delete saveBtn.dataset.edit; showInline(noteMsg,'Note updated.',1500); } }
+        else { arr.push({title:t,body:b,createdAt:Date.now()}); showInline(noteMsg,'Note saved.',1500); }
+        safeLSSet(NOTE_KEY,arr); title.value=''; body.value=''; render();
+      });
+      clearBtn.addEventListener('click', ()=> { title.value=''; body.value=''; delete saveBtn.dataset.edit; });
+      render();
+    })();
+
+    /* ---------- Quiz (Task3) ---------- */
+    (function quizModule(){
+      const Q = [
+        {q:'Which tag is used for the main heading in HTML?', choices:['<main>','<h1>','<header>','<title>'], a:1},
+        {q:'Which CSS property changes text color?', choices:['font-color','color','text-color','fg'], a:1},
+        {q:'Which method fetches data in modern JavaScript?', choices:['get()','ajax()','fetch()','request()'], a:2},
+        {q:'Flexbox is used for?', choices:['2D layout','Grid layout','1D layout','Animation'], a:2}
+      ];
+      const area = $('#quizArea'), resBox = $('#quizResult');
+      function build(){
+        area.innerHTML=''; Q.forEach((it,idx)=>{
+          const w=document.createElement('div'); w.className='question';
+          w.innerHTML = `<div><strong>Q${idx+1}.</strong> ${escapeHtml(it.q)}</div>`;
+          const ul=document.createElement('ul'); ul.className='choices';
+          it.choices.forEach((c,ci)=>{ const li=document.createElement('li'); li.innerHTML = `<label><input type="radio" name="q${idx}" value="${ci}"> ${escapeHtml(c)}</label>`; ul.appendChild(li); });
+          w.appendChild(ul); area.appendChild(w);
+        });
+      }
+      $('#submitQuiz').addEventListener('click', ()=> {
+        let answered=0, score=0;
+        Q.forEach((it,i)=>{ const chosen = area.querySelector(`input[name=q${i}]:checked`); if(chosen){ answered++; if(parseInt(chosen.value,10)===it.a) score++; }});
+        if(answered < Q.length){ showInline(resBox, `Answer all ${Q.length} questions before submitting.`); return; }
+        showInline(resBox, `You scored ${score}/${Q.length}. ${score===Q.length? 'Perfect!': (score>=Math.ceil(Q.length/2)? 'Nice!':'Keep practicing.')}`, 6000);
+      });
+      $('#resetQuiz').addEventListener('click', ()=> { build(); resBox.style.display='none'; });
+      build();
+    })();
+
+    /* ---------- Carousel (lazy images + keyboard + auto-rotate) ---------- */
+    (function carouselModule(){
+      const slides = $all('.slide'), prev = $('#prevSlide'), next = $('#nextSlide'), toggleAuto = $('#toggleAuto');
+      let idx = 0, auto = null;
+      function show(n){ slides.forEach(s=>s.classList.remove('active')); idx = (n + slides.length) % slides.length; slides[idx].classList.add('active'); }
+      prev?.addEventListener('click', ()=> show(idx-1));
+      next?.addEventListener('click', ()=> show(idx+1));
+      toggleAuto?.addEventListener('click', ()=> { if(auto){ clearInterval(auto); auto=null; toggleAuto.textContent='Start'; } else { auto=setInterval(()=> show(idx+1),3500); toggleAuto.textContent='Stop'; } });
+      // lazy-load slide images when they become visible
+      const lazyImgs = slides.map(s => s.querySelector('img')).filter(Boolean);
+      function loadImage(img){
+        if(!img) return;
+        if(img.dataset.loaded) return;
+        // example small inline gradient placeholder img (we don't include external images)
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='#0f5960'/><text x='50%' y='50%' font-size='32' fill='#fff' alignment-baseline='middle' text-anchor='middle'>Placeholder</text></svg>`);
+        img.dataset.loaded = '1';
+      }
+      if(supports.intersectionObserver){
+        const io = new IntersectionObserver(entries=>{
+          entries.forEach(e=>{
+            if(e.isIntersecting){ const imgs = e.target.querySelectorAll('img'); imgs.forEach(loadImage); io.unobserve(e.target); }
+          });
+        }, {rootMargin:'200px'});
+        slides.forEach(s=> io.observe(s));
+      } else {
+        // fallback: load all after idle
+        (supports.requestIdleCallback ? requestIdleCallback : setTimeout)(()=> slides.forEach(s=> s.querySelectorAll('img').forEach(loadImage)), 500);
+      }
+      // keyboard navigation
+      $('#slides')?.addEventListener('keydown', (e)=> { if(e.key==='ArrowLeft') show(idx-1); if(e.key==='ArrowRight') show(idx+1); });
+      show(0);
+    })();
+
+    /* ---------- Fetch API with fallback for older browsers (Task3 & cross-browser) ---------- */
+    async function safeFetch(url){
+      if(supports.fetch) {
+        const r = await fetch(url); if(!r.ok) throw new Error('Network error'); return r.json();
+      } else {
+        // XMLHttpRequest fallback
+        return new Promise((resolve, reject) => {
+          try {
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', url);
+            xhr.onreadystatechange = function(){
+              if(xhr.readyState === 4){
+                if(xhr.status >=200 && xhr.status < 400){
+                  try { resolve(JSON.parse(xhr.responseText)); } catch(e){ reject(e); }
+                } else reject(new Error('Network error'));
+              }
+            };
+            xhr.send();
+          } catch(e){ reject(e); }
+        });
+      }
+    }
+    $('#getJoke')?.addEventListener('click', async ()=>{
+      const area = $('#jokeArea'); if(!area) return;
+      area.textContent = 'Loading joke…';
+      try {
+        const data = await safeFetch('https://official-joke-api.appspot.com/random_joke');
+        area.innerHTML = `<strong>${escapeHtml(data.setup)}</strong><div style="margin-top:8px;color:var(--muted)">${escapeHtml(data.punchline)}</div>`;
+      } catch(e){
+        try { const d2 = await safeFetch('https://api.chucknorris.io/jokes/random'); area.innerHTML = `<div style="color:var(--muted)">${escapeHtml(d2.value)}</div>`; } catch(e2){ area.textContent = 'Could not fetch a joke.'; }
+      }
+    });
+    $('#clearJoke')?.addEventListener('click', ()=> $('#jokeArea').textContent = 'No joke yet.');
+
+    /* ---------- Products & Filters (Task4 + capstone) ---------- */
+    const sampleProducts = [
+      {id:'prd1',title:'Minimal Lamp',category:'home',price:1200,rating:4.2,desc:'Stylish desk lamp'},
+      {id:'prd2',title:'Wireless Mouse',category:'electronics',price:899,rating:4.5,desc:'Ergonomic mouse'},
+      {id:'prd3',title:'Ceramic Mug',category:'home',price:299,rating:4.0,desc:'Handmade mug'},
+      {id:'prd4',title:'Bluetooth Speaker',category:'electronics',price:2200,rating:4.6,desc:'Portable speaker'},
+      {id:'prd5',title:'Notebook Set',category:'stationery',price:450,rating:4.1,desc:'A5 notebooks'},
+      {id:'prd6',title:'Planner',category:'stationery',price:350,rating:3.9,desc:'Weekly planner'}
+    ];
+    (function productsModule(){
+      const cat = $('#filterCategory'), price = $('#filterPrice'), sort = $('#sortBy'), grid = $('#productsGrid'), count = $('#productsCount');
+      if(!cat || !grid) return;
+      const cats = Array.from(new Set(sampleProducts.map(p=>p.category))); cats.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent = c[0].toUpperCase()+c.slice(1); cat.appendChild(o); });
+      function apply(){
+        let list = sampleProducts.slice();
+        if(cat.value) list = list.filter(p=>p.category===cat.value);
+        const max = parseFloat(price.value); if(!isNaN(max)) list = list.filter(p=>p.price<=max);
+        const s = sort.value; if(s==='price-asc') list.sort((a,b)=>a.price-b.price); if(s==='price-desc') list.sort((a,b)=>b.price-a.price); if(s==='rating-desc') list.sort((a,b)=>b.rating-a.rating);
+        render(list);
+      }
+      function render(list){
+        grid.innerHTML=''; count.textContent = `${list.length} items`;
+        if(!list.length){ grid.innerHTML = '<div class="small" style="color:var(--muted)">No products match your filters.</div>'; return; }
+        list.forEach(p=>{
+          const d = document.createElement('div'); d.className='product';
+          d.innerHTML = `<div style="height:80px;background:linear-gradient(135deg,#10b981,#0891b2);border-radius:8px;display:grid;place-items:center;color:white;font-weight:700">${escapeHtml(p.title)}</div>
+            <div><strong>₹${p.price}</strong> <span class="prod-meta">• ${p.category} • ${p.rating}★</span></div>
+            <div class="small" style="color:var(--muted)">${escapeHtml(p.desc)}</div>
+            <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" data-id="${p.id}">View</button><button class="btn ghost" data-cart="${p.id}">Add</button></div>`;
+          grid.appendChild(d);
+        });
+        // attach handlers
+        grid.querySelectorAll('button[data-id]').forEach(b => b.addEventListener('click', ()=> { const id=b.dataset.id; const pr=sampleProducts.find(x=>x.id===id); if(pr) showModalProduct(pr); }));
+        grid.querySelectorAll('button[data-cart]').forEach(b => b.addEventListener('click', ()=> { const id=b.dataset.cart; const pr=sampleProducts.find(x=>x.id===id); if(pr) showInline($('#plannerMsg')||document.body, `Added "${pr.title}" to cart (demo).`, 2000); }));
+      }
+      $('#applyFilters')?.addEventListener('click', apply);
+      $('#clearFilters')?.addEventListener('click', ()=> { cat.value=''; price.value=''; sort.value='none'; apply(); });
+      apply();
+
+      function showModalProduct(pr){
+        // quick inline product detail demonstration (no modal library)
+        const container = document.createElement('div');
+        container.style.position='fixed'; container.style.left='50%'; container.style.top='50%'; container.style.transform='translate(-50%,-50%)'; container.style.zIndex=9999;
+        container.style.background='#fff'; container.style.padding='14px'; container.style.borderRadius='10px'; container.style.boxShadow='0 10px 30px rgba(0,0,0,0.15)';
+        container.innerHTML = `<h3>${escapeHtml(pr.title)}</h3><div class="small" style="color:var(--muted)">₹${pr.price} • ${pr.category} • ${pr.rating}★</div><p style="margin-top:8px">${escapeHtml(pr.desc)}</p><div style="margin-top:10px"><button class="btn closeBtn">Close</button></div>`;
+        document.body.appendChild(container);
+        container.querySelector('.closeBtn').addEventListener('click', ()=> container.remove());
+      }
+    })();
+
+    /* ---------- Capstone: simple shop open & optimization demo ---------- */
+    (function capstone(){
+      const openShop = $('#openShop'), shopContainer = $('#shopContainer'), simulateBtn = $('#simulateOptimize'), clearCache = $('#clearCacheBtn');
+      if(!openShop || !shopContainer) return;
+      openShop.addEventListener('click', ()=> {
+        shopContainer.style.display = shopContainer.style.display === 'none' ? '' : 'none';
+        if(shopContainer.style.display === '') renderShop();
+      });
+      simulateBtn.addEventListener('click', ()=> {
+        // simulate preloading essential assets, pre-warm caches via service worker (if present)
+        showInline($('#capstoneMsg'), 'Running quick optimization: preloading essential assets...',3000);
+        if(supports.serviceWorker) navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({type:'preload', resources:['/']});
+        // schedule heavy tasks on idle
+        (supports.requestIdleCallback ? requestIdleCallback : setTimeout)(()=> { showInline($('#capstoneMsg'), 'Optimization applied (simulated).',2000); }, 400);
+      });
+      clearCache?.addEventListener('click', async ()=> {
+        if(!supports.serviceWorker){ showInline($('#capstoneMsg'),'Service Worker not supported in this browser.'); return; }
+        // message SW to clear caches
+        if(navigator.serviceWorker.controller){ navigator.serviceWorker.controller.postMessage({type:'clear-caches'}); showInline($('#capstoneMsg'),'Requested cache clear.'); }
+        else showInline($('#capstoneMsg'),'No active service worker controller. Reload to register SW.'); 
+      });
+
+      function renderShop(){
+        const container = shopContainer;
+        container.innerHTML = '';
+        const heading = document.createElement('div'); heading.className='small'; heading.innerHTML = '<strong>Demo Shop</strong> — simple client-only product listing.';
+        container.appendChild(heading);
+        const grid = document.createElement('div'); grid.style.display='grid'; grid.style.gridTemplateColumns='repeat(auto-fit,minmax(160px,1fr))'; grid.style.gap='10px'; grid.style.marginTop='8px';
+        // lightweight cards
+        sampleProducts.forEach(p => {
+          const card = document.createElement('div'); card.style.padding='10px'; card.style.border='1px solid rgba(0,0,0,0.06)'; card.style.borderRadius='8px'; card.style.background='#fff';
+          card.innerHTML = `<div style="height:80px;background:linear-gradient(135deg,#10b981,#0891b2);display:grid;place-items:center;color:white;border-radius:6px">${escapeHtml(p.title)}</div>
+            <div style="margin-top:8px"><strong>₹${p.price}</strong></div>
+            <div class="small" style="margin-top:6px;color:var(--muted)">${escapeHtml(p.desc)}</div>
+            <div style="margin-top:8px"><button class="btn smallAdd" data-id="${p.id}">Add to Cart</button></div>`;
+          grid.appendChild(card);
+        });
+        container.appendChild(grid);
+        // attach click handlers lazily
+        (supports.requestIdleCallback ? requestIdleCallback : setTimeout)(()=>{
+          container.querySelectorAll('.smallAdd').forEach(b=> b.addEventListener('click', ()=> { const id=b.dataset.id; const p = sampleProducts.find(x=>x.id===id); if(p) showInline($('#capstoneMsg'), `Added "${p.title}" (demo)`, 1800); }));
+        }, 200);
+      }
+    })();
+
+    /* ---------- Performance metrics (Task5) ---------- */
+    (function perfPanel(){
+      const panel = $('#perfPanel'), metrics = $('#perfMetrics'), runBtn = $('#runPerf');
+      function paintMetrics(){
+        const nav = performance.getEntriesByType('navigation')[0];
+        if(nav){
+          metrics.innerHTML = `<div>DOM loaded: <strong>${Math.round(nav.domContentLoadedEventEnd)}ms</strong></div>
+            <div>Load event: <strong>${Math.round(nav.loadEventEnd)}ms</strong></div>
+            <div>RTT estimate: <strong>${(navigator.connection && navigator.connection.rtt) ? navigator.connection.rtt + 'ms' : 'N/A'}</strong></div>`;
+        } else {
+          metrics.innerHTML = '<div class="small">Navigation timing not available.</div>';
+        }
+      }
+      runBtn?.addEventListener('click', paintMetrics);
+      // paint once idle
+      (supports.requestIdleCallback ? requestIdleCallback : setTimeout)(paintMetrics, 600);
+    })();
+
+    /* ---------- Service Worker (Task5: caching) ----------
+       Register a simple runtime service worker using a Blob URL so no extra file is required.
+       It caches the page shell and will respond with cached resources for repeat visits.
+    */
+    (function registerServiceWorker(){
+      if(!supports.serviceWorker) return;
+      try {
+        // Basic SW code as string
+        const swCode = `
+          const CACHE_NAME = 'brightline-shell-v1';
+          const PRE_CACHE = ['/', location.pathname];
+          self.addEventListener('install', evt => {
+            evt.waitUntil(self.skipWaiting());
+          });
+          self.addEventListener('activate', evt => {
+            evt.waitUntil(clients.claim());
+          });
+          self.addEventListener('message', evt => {
+            try {
+              const data = evt.data || {};
+              if(data.type === 'clear-caches'){
+                caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k))));
+              } else if(data.type === 'preload' && Array.isArray(data.resources)){
+                caches.open(CACHE_NAME).then(cache => cache.addAll(data.resources).catch(()=>{}));
+              }
+            } catch(e){}
+          });
+          self.addEventListener('fetch', evt => {
+            // respond with cache-first for same-origin resources, else network-first
+            const req = evt.request;
+            const url = new URL(req.url);
+            if(url.origin === location.origin){
+              evt.respondWith(caches.match(req).then(r => r || fetch(req).then(resp => {
+                // cache GET HTML/CSS/JS/PNG responses for faster repeat loads
+                if(req.method === 'GET' && resp && resp.ok){
+                  const ct = resp.headers.get('content-type') || '';
+                  if(/text|javascript|json|css|image/.test(ct)){
+                    const copy = resp.clone();
+                    caches.open(CACHE_NAME).then(c => c.put(req, copy));
+                  }
+                }
+                return resp;
+              }).catch(()=> caches.match('/'))));
+            } else {
+              // network-first for cross-origin
+              evt.respondWith(fetch(req).catch(()=> caches.match(req)));
+            }
+          });
+        `;
+        const blob = new Blob([swCode], {type:'application/javascript'});
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).then(reg => {
+          // optional: log registration
+          console.info('ServiceWorker registered (blob). Scope:', reg.scope);
+        }).catch(err => { console.warn('SW registration failed', err); });
+      } catch(e){ console.warn('SW registration error', e); }
+    })();
+
+    /* ---------- Basic cross-browser misc improvements ---------- */
+    // Provide fallback for older browsers for scroll-to behavior
+    (function polyfills(){
+      if(!('scrollBehavior' in document.documentElement.style)){
+        // simple poly: smooth scroll via JS for anchor clicks already handled above.
+      }
+    })();
+
+    /* ---------- Small UX handlers ---------- */
+    $('#getQuoteBtn')?.addEventListener('click', ()=> {
+      showInline($('#quickMsg'), 'Please use the Contact form below to submit a project request.',5000);
+      document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});
+    });
+    $('#learnMore')?.addEventListener('click', ()=> document.getElementById('services')?.scrollIntoView({behavior:'smooth'}));
+    $('#startProjectBtn')?.addEventListener('click', ()=> document.getElementById('portfolio')?.scrollIntoView({behavior:'smooth'}));
+
+    /* ---------- Run lightweight non-critical tasks on idle ----------
+       e.g. register analytics, warm caches, attach slow listeners
+    */
+    const idleWork = ()=>{
+      // warm product filters for perceived performance
+      (supports.requestIdleCallback ? requestIdleCallback : setTimeout)(()=> {
+        // precompute product categories (done above already) — placeholder for heavy lazy tasks
+      }, 500);
+    };
+    if(supports.requestIdleCallback) requestIdleCallback(idleWork); else setTimeout(idleWork, 800);
+
+    /* ---------- Log a small message for debugging (remove in production) ---------- */
+    console.info('BrightLine demo initialized. Features: ', {
+      localStorage: supports.localStorage,
+      serviceWorker: supports.serviceWorker,
+      intersectionObserver: supports.intersectionObserver,
+      requestIdleCallback: supports.requestIdleCallback
+    });
+
+  })();
+  </script>
+</body>
+</html>
